@@ -10,7 +10,7 @@
   },
   "summary": {
     "deviceProfiles": 6,
-    "cardTypes": 40,
+    "cardTypes": 41,
     "entityNames": 82,
     "icons": 317,
     "structuralIcons": 18,
@@ -1342,6 +1342,53 @@
           "sensor": "start_mowing",
           "unit": "",
           "type": "lawn_mower",
+          "precision": "",
+          "options": ""
+        }
+      },
+      "ventilation": {
+        "label": "Ventilation",
+        "allowInSubpage": true,
+        "domains": [
+          "select",
+          "input_select",
+          "fan"
+        ],
+        "options": [
+          {
+            "name": "vent_modes",
+            "label": "Visible Modes",
+            "kind": "text"
+          },
+          {
+            "name": "vent_speed",
+            "label": "Speed Entity",
+            "kind": "text"
+          },
+          {
+            "name": "vent_readings",
+            "label": "Readings",
+            "kind": "text"
+          },
+          {
+            "name": "vent_filter_sensor",
+            "label": "Filter Life Sensor",
+            "kind": "text"
+          },
+          {
+            "name": "vent_filter_reset",
+            "label": "Filter Reset Button",
+            "kind": "text"
+          }
+        ],
+        "default": {
+          "entity": "",
+          "label": "Ventilation",
+          "icon": "Fan",
+          "icon_on": "Auto",
+          "sensor": "",
+          "unit": "",
+          "type": "ventilation",
           "precision": "",
           "options": ""
         }
@@ -2837,6 +2884,7 @@
       "cover": "C",
       "vacuum": "VC",
       "lawn_mower": "LM",
+      "ventilation": "VT",
       "light_temperature": "N",
       "garage": "R",
       "gate": "GT",
@@ -5502,6 +5550,17 @@
           "type": "alarm",
           "precision": "",
           "options": "pin_arm=0,actions=away%7Cdisarm"
+        },
+        "ventilation": {
+          "entity": "select.erv_fan_mode",
+          "label": "ERV",
+          "icon": "Fan",
+          "icon_on": "Auto",
+          "sensor": "sensor.erv_active_mode",
+          "unit": "",
+          "type": "ventilation",
+          "precision": "",
+          "options": "vent_modes=off%7Cmin%7Cmax%7Cint=Cycle%7Cturbo,vent_speed=number.erv_fan_speed,vent_readings=sensor.erv_intake_temperature=Intake%7Csensor.erv_supply_fan_cfm,vent_filter_sensor=sensor.erv_remaining_filter_life,vent_filter_reset=button.erv_filter_reset"
         }
       },
       "subpage": {
