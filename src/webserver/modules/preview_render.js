@@ -61,6 +61,7 @@ var CARD_TYPE_PICKER_DETAILS = {
   subpage: { icon: "view-grid-plus", description: "Open a nested page of cards." },
   webhook: { icon: "webhook", description: "Send a direct HTTP request." },
   vacuum: { icon: "robot-vacuum", description: "Show or control a vacuum cleaner." },
+  ventilation: { icon: "fan", description: "Control an ERV or HRV with modes, speed, and filter." },
   weather: { icon: "weather-partly-cloudy", description: "Show weather or forecast data." },
 };
 
