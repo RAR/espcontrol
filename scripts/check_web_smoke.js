@@ -367,6 +367,19 @@ assert.strictEqual(hooks.ventilationSpeedEntity(ventilationRoundTrip), "number.e
 assert.strictEqual(hooks.ventilationReadings(ventilationRoundTrip), "sensor.erv_intake_temperature=Intake|sensor.erv_supply_fan_cfm|sensor.erv_power_draw=Power", "ventilation readings accessor");
 assert.strictEqual(hooks.ventilationFilterSensor(ventilationRoundTrip), "sensor.erv_remaining_filter_life", "ventilation filter sensor accessor");
 assert.strictEqual(hooks.ventilationFilterReset(ventilationRoundTrip), "button.erv_filter_reset", "ventilation filter reset accessor");
+const ventilationPreview = hooks.buttonTypePreviewFor("ventilation", {
+  entity: "select.erv_fan_mode",
+  label: "ERV",
+  icon: "Fan",
+  icon_on: "Auto",
+  sensor: "",
+  unit: "",
+  type: "ventilation",
+  precision: "",
+  options: "vent_modes=off%7Cmin%7Cmax%7Cint=Cycle%7Cturbo",
+});
+assert(ventilationPreview.iconHtml.includes("mdi-fan"), "ventilation preview uses the fan icon");
+assert(ventilationPreview.labelHtml.includes("ERV"), "ventilation preview shows the card label");
 const scriptConfirmationButton = {
   entity: "script.goodnight",
   label: "Goodnight",
