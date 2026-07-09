@@ -349,6 +349,24 @@ const confirmationOnRoundTrip = hooks.parseButtonConfig(hooks.serializeButtonCon
 }));
 assert.strictEqual(hooks.switchConfirmationMode(confirmationOnRoundTrip), "on");
 assert.strictEqual(hooks.switchConfirmationMessage(confirmationOnRoundTrip), "Turn on this device?");
+const ventilationButton = {
+  entity: "select.erv_fan_mode",
+  label: "ERV",
+  icon: "Fan",
+  icon_on: "Auto",
+  sensor: "sensor.erv_active_mode",
+  unit: "",
+  type: "ventilation",
+  precision: "",
+  options: "vent_modes=off%7Cmin%7Cmax%7Cint=Cycle%7Cturbo,vent_speed=number.erv_fan_speed,vent_readings=sensor.erv_intake_temperature=Intake%7Csensor.erv_supply_fan_cfm%7Csensor.erv_power_draw=Power,vent_filter_sensor=sensor.erv_remaining_filter_life,vent_filter_reset=button.erv_filter_reset",
+};
+const ventilationRoundTrip = hooks.parseButtonConfig(hooks.serializeButtonConfig(ventilationButton));
+assert.deepStrictEqual(plain(ventilationRoundTrip), ventilationButton, "ventilation options survive serialize/parse round trip");
+assert.strictEqual(hooks.ventilationModes(ventilationRoundTrip), "off|min|max|int=Cycle|turbo", "ventilation modes accessor decodes pipes");
+assert.strictEqual(hooks.ventilationSpeedEntity(ventilationRoundTrip), "number.erv_fan_speed", "ventilation speed entity accessor");
+assert.strictEqual(hooks.ventilationReadings(ventilationRoundTrip), "sensor.erv_intake_temperature=Intake|sensor.erv_supply_fan_cfm|sensor.erv_power_draw=Power", "ventilation readings accessor");
+assert.strictEqual(hooks.ventilationFilterSensor(ventilationRoundTrip), "sensor.erv_remaining_filter_life", "ventilation filter sensor accessor");
+assert.strictEqual(hooks.ventilationFilterReset(ventilationRoundTrip), "button.erv_filter_reset", "ventilation filter reset accessor");
 const scriptConfirmationButton = {
   entity: "script.goodnight",
   label: "Goodnight",

@@ -44,6 +44,17 @@
         "type": "alarm",
         "precision": "",
         "options": "pin_arm=0,actions=away%7Cdisarm"
+      },
+      "ventilation": {
+        "entity": "select.erv_fan_mode",
+        "label": "ERV",
+        "icon": "Fan",
+        "icon_on": "Auto",
+        "sensor": "sensor.erv_active_mode",
+        "unit": "",
+        "type": "ventilation",
+        "precision": "",
+        "options": "vent_modes=off%7Cmin%7Cmax%7Cint=Cycle%7Cturbo,vent_speed=number.erv_fan_speed,vent_readings=sensor.erv_intake_temperature=Intake%7Csensor.erv_supply_fan_cfm,vent_filter_sensor=sensor.erv_remaining_filter_life,vent_filter_reset=button.erv_filter_reset"
       }
     },
     "subpage": {

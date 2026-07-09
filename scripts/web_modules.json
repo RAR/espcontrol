@@ -34,6 +34,7 @@
   "config_sensor_options",
   "config_confirmation_options",
   "config_access_climate_alarm_options",
+  "config_ventilation_options",
   "config_codec",
   "config_post_api",
   "state_loader_api",
