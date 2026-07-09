@@ -496,6 +496,16 @@ int main() {
   auto subpage_bad_kind = parse_cfg("media_player.bad;Bad;Speaker;Auto;indicator;;subpage;;subpage_kind=audio");
   assert(subpage_bad_kind.options == "");
 
+  auto vent = parse_cfg("select.erv_fan_mode;ERV;Fan;Auto;sensor.erv_active_mode;;ventilation;;vent_modes=off%7Cmin%7Cmax%7Cint=Cycle%7Cturbo,vent_speed=number.erv_fan_speed,vent_filter_sensor=sensor.erv_remaining_filter_life,vent_filter_reset=button.erv_filter_reset");
+  assert(vent.type == "ventilation");
+  assert(vent.sensor == "sensor.erv_active_mode");
+  assert(ventilation_card_type(vent.type));
+  assert(cfg_option_value(vent.options, "vent_modes") == "off|min|max|int=Cycle|turbo");
+  assert(cfg_option_value(vent.options, "vent_speed") == "number.erv_fan_speed");
+  assert(cfg_option_value(vent.options, "vent_filter_reset") == "button.erv_filter_reset");
+  assert(ventilation_card_options_normalized(vent.options) == vent.options);
+  assert(!ventilation_card_type(std::string("climate")));
+
   auto todo = parse_cfg("todo.shopping;Shopping;Check;Auto;;;todo");
   assert(todo.entity == "todo.shopping");
   assert(todo.label == "Shopping");

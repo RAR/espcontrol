@@ -65,6 +65,11 @@ constexpr const char *CLIMATE_CONTROL_TABS_OPTION = "climate_tabs";
 constexpr const char *CLIMATE_CONTROL_DEFAULT_TABS_VALUE = "temperature|mode|preset|fan|swing";
 constexpr const char *FAN_CONTROL_TABS_OPTION = "fan_tabs";
 constexpr const char *FAN_CONTROL_DEFAULT_TABS_VALUE = "power|speed|preset|oscillation|direction";
+constexpr const char *VENTILATION_MODES_OPTION = "vent_modes";
+constexpr const char *VENTILATION_SPEED_OPTION = "vent_speed";
+constexpr const char *VENTILATION_READINGS_OPTION = "vent_readings";
+constexpr const char *VENTILATION_FILTER_SENSOR_OPTION = "vent_filter_sensor";
+constexpr const char *VENTILATION_FILTER_RESET_OPTION = "vent_filter_reset";
 constexpr const char *LABEL_DISPLAY_OPTION = card_runtime_option_name_label_display();
 constexpr const char *NUMBER_DISPLAY_OPTION = card_runtime_option_name_number_display();
 constexpr const char *TEMPERATURE_STEP_OPTION = card_runtime_option_name_temperature_step();
@@ -639,6 +644,8 @@ inline bool climate_card_type(const std::string &type) {
   return type == "climate" || type == "climate_control";
 }
 
+inline bool ventilation_card_type(const std::string &type) { return type == "ventilation"; }
+
 inline std::string sanitize_climate_range_value(const std::string &value) {
   const char *start = value.c_str();
   char *end = nullptr;
@@ -907,6 +914,21 @@ inline void append_config_token(std::string &out, const std::string &token) {
   if (token.empty()) return;
   if (!out.empty()) out += ",";
   out += token;
+}
+
+inline std::string ventilation_card_options_normalized(const std::string &options) {
+  static const char *const kVentilationOptionKeys[] = {
+      VENTILATION_MODES_OPTION,      VENTILATION_SPEED_OPTION,
+      VENTILATION_READINGS_OPTION,   VENTILATION_FILTER_SENSOR_OPTION,
+      VENTILATION_FILTER_RESET_OPTION};
+  std::string out;
+  for (const char *key : kVentilationOptionKeys) {
+    std::string value = cfg_option_value(options, key);
+    if (!value.empty()) {
+      append_config_token(out, std::string(key) + "=" + encode_compact_field(value));
+    }
+  }
+  return out;
 }
 
 inline std::string action_card_options_normalized(const std::string &options,
@@ -1214,6 +1236,9 @@ inline ParsedCfg normalize_parsed_cfg(ParsedCfg p) {
     p.precision.clear();
     p.options = action_card_options_normalized(p.options, p.sensor);
   }
+  if (ventilation_card_type(p.type)) {
+    p.options = ventilation_card_options_normalized(p.options);
+  }
   if (p.type == "vacuum") {
     p.sensor = card_runtime_vacuum_mode(p.sensor);
     if (p.sensor != "clean_area") p.unit.clear();
@@ -1249,7 +1274,7 @@ inline ParsedCfg normalize_parsed_cfg(ParsedCfg p) {
     if (p.icon_on.empty() || p.icon_on == "Auto") p.icon_on = "Motion Sensor";
     p.options = presence_card_options_normalized(p.options);
   }
-  if (!p.type.empty() && p.type != "action" && p.type != "alarm" && p.type != "alarm_action" && !climate_card_type(p.type) && p.type != "cover" && p.type != "garage" && p.type != "gate" && p.type != "webhook" && p.type != "screen_lock" && p.type != "todo" && p.type != "sensor" && p.type != "door_window" && p.type != "presence" && p.type != "media" && p.type != "subpage" && p.type != "image" && p.type != "light_control" && p.type != "vacuum" && p.type != "lawn_mower" && !fan_card_type(p.type) && !card_large_numbers_supported(p)) {
+  if (!p.type.empty() && p.type != "action" && p.type != "alarm" && p.type != "alarm_action" && !climate_card_type(p.type) && p.type != "cover" && p.type != "garage" && p.type != "gate" && p.type != "webhook" && p.type != "screen_lock" && p.type != "todo" && p.type != "sensor" && p.type != "door_window" && p.type != "presence" && p.type != "media" && p.type != "subpage" && p.type != "image" && p.type != "light_control" && p.type != "vacuum" && p.type != "lawn_mower" && !fan_card_type(p.type) && !ventilation_card_type(p.type) && !card_large_numbers_supported(p)) {
     p.options.clear();
   }
   if (sensor_card_local_sensor(p)) {
