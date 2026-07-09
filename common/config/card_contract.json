@@ -180,6 +180,49 @@
         "options": ""
       }
     },
+    "ventilation": {
+      "label": "Ventilation",
+      "allowInSubpage": true,
+      "domains": ["select", "input_select", "fan"],
+      "options": [
+        {
+          "name": "vent_modes",
+          "label": "Visible Modes",
+          "kind": "text"
+        },
+        {
+          "name": "vent_speed",
+          "label": "Speed Entity",
+          "kind": "text"
+        },
+        {
+          "name": "vent_readings",
+          "label": "Readings",
+          "kind": "text"
+        },
+        {
+          "name": "vent_filter_sensor",
+          "label": "Filter Life Sensor",
+          "kind": "text"
+        },
+        {
+          "name": "vent_filter_reset",
+          "label": "Filter Reset Button",
+          "kind": "text"
+        }
+      ],
+      "default": {
+        "entity": "",
+        "label": "Ventilation",
+        "icon": "Fan",
+        "icon_on": "Auto",
+        "sensor": "",
+        "unit": "",
+        "type": "ventilation",
+        "precision": "",
+        "options": ""
+      }
+    },
     "alarm": {
       "label": "Alarm",
       "allowInSubpage": true,
@@ -1424,6 +1467,7 @@
     "cover": "C",
     "vacuum": "VC",
     "lawn_mower": "LM",
+    "ventilation": "VT",
     "light_temperature": "N",
     "garage": "R",
     "gate": "GT",

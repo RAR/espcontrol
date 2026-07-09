@@ -4204,6 +4204,11 @@ inline const char *espcontrol_i18n_key_en(const char *key) {
   if (std::strcmp(key, "vacation") == 0) return "Vacation";
   if (std::strcmp(key, "vacationhold") == 0) return "Vacationhold";
   if (std::strcmp(key, "vacuum") == 0) return "Vacuum";
+  if (std::strcmp(key, "vent_filter") == 0) return "Filter";
+  if (std::strcmp(key, "vent_reset") == 0) return "Reset";
+  if (std::strcmp(key, "vent_reset_prompt") == 0) return "Reset filter timer?";
+  if (std::strcmp(key, "vent_speed") == 0) return "Speed";
+  if (std::strcmp(key, "ventilation") == 0) return "Ventilation";
   if (std::strcmp(key, "version_unknown") == 0) return "Version unknown";
   if (std::strcmp(key, "volume") == 0) return "Volume";
   if (std::strcmp(key, "waiting_for_home_assistant") == 0) return "Waiting for Home Assistant";

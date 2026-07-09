@@ -212,6 +212,53 @@ var CARD_CONTRACT_CARDS = {
       "options": ""
     }
   },
+  "ventilation": {
+    "label": "Ventilation",
+    "allowInSubpage": true,
+    "domains": [
+      "select",
+      "input_select",
+      "fan"
+    ],
+    "options": [
+      {
+        "name": "vent_modes",
+        "label": "Visible Modes",
+        "kind": "text"
+      },
+      {
+        "name": "vent_speed",
+        "label": "Speed Entity",
+        "kind": "text"
+      },
+      {
+        "name": "vent_readings",
+        "label": "Readings",
+        "kind": "text"
+      },
+      {
+        "name": "vent_filter_sensor",
+        "label": "Filter Life Sensor",
+        "kind": "text"
+      },
+      {
+        "name": "vent_filter_reset",
+        "label": "Filter Reset Button",
+        "kind": "text"
+      }
+    ],
+    "default": {
+      "entity": "",
+      "label": "Ventilation",
+      "icon": "Fan",
+      "icon_on": "Auto",
+      "sensor": "",
+      "unit": "",
+      "type": "ventilation",
+      "precision": "",
+      "options": ""
+    }
+  },
   "alarm": {
     "label": "Alarm",
     "allowInSubpage": true,
@@ -1659,6 +1706,7 @@ var CARD_CONTRACT_SUBPAGE_TYPE_CODES = {
   "cover": "C",
   "vacuum": "VC",
   "lawn_mower": "LM",
+  "ventilation": "VT",
   "light_temperature": "N",
   "garage": "R",
   "gate": "GT",
@@ -1699,6 +1747,7 @@ var CARD_CONTRACT_SUBPAGE_TYPES_BY_CODE = {
   "C": "cover",
   "VC": "vacuum",
   "LM": "lawn_mower",
+  "VT": "ventilation",
   "N": "light_temperature",
   "R": "garage",
   "GT": "gate",
@@ -1787,6 +1836,11 @@ var CARD_CONTRACT_OPTION_NAMES = {
   "subpage_kind": "subpage_kind",
   "temperature_step": "temperature_step",
   "vacuum_mode": "vacuum_mode",
+  "vent_filter_reset": "vent_filter_reset",
+  "vent_filter_sensor": "vent_filter_sensor",
+  "vent_modes": "vent_modes",
+  "vent_readings": "vent_readings",
+  "vent_speed": "vent_speed",
   "volume_max": "volume_max",
   "weather_mode": "weather_mode",
   "webhook_headers": "webhook_headers"

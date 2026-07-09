@@ -83,6 +83,11 @@ constexpr const char *CARD_CONTRACT_OPTION_NAME_STATE_OUTPUT_2 = "state_output_2
 constexpr const char *CARD_CONTRACT_OPTION_NAME_SUBPAGE_KIND = "subpage_kind";
 constexpr const char *CARD_CONTRACT_OPTION_NAME_TEMPERATURE_STEP = "temperature_step";
 constexpr const char *CARD_CONTRACT_OPTION_NAME_VACUUM_MODE = "vacuum_mode";
+constexpr const char *CARD_CONTRACT_OPTION_NAME_VENT_FILTER_RESET = "vent_filter_reset";
+constexpr const char *CARD_CONTRACT_OPTION_NAME_VENT_FILTER_SENSOR = "vent_filter_sensor";
+constexpr const char *CARD_CONTRACT_OPTION_NAME_VENT_MODES = "vent_modes";
+constexpr const char *CARD_CONTRACT_OPTION_NAME_VENT_READINGS = "vent_readings";
+constexpr const char *CARD_CONTRACT_OPTION_NAME_VENT_SPEED = "vent_speed";
 constexpr const char *CARD_CONTRACT_OPTION_NAME_VOLUME_MAX = "volume_max";
 constexpr const char *CARD_CONTRACT_OPTION_NAME_WEATHER_MODE = "weather_mode";
 constexpr const char *CARD_CONTRACT_OPTION_NAME_WEBHOOK_HEADERS = "webhook_headers";
@@ -292,6 +297,7 @@ inline const char *card_contract_card_label(const std::string &type) {
   if (type == "action") return "Action";
   if (type == "vacuum") return "Vacuum";
   if (type == "lawn_mower") return "Lawn Mower";
+  if (type == "ventilation") return "Ventilation";
   if (type == "alarm") return "Alarm";
   if (type == "alarm_action") return "Alarm";
   if (type == "calendar") return "Date & Time";
@@ -336,6 +342,7 @@ inline bool card_contract_allow_in_subpage(const std::string &type) {
   if (type == "action") return true;
   if (type == "vacuum") return true;
   if (type == "lawn_mower") return true;
+  if (type == "ventilation") return true;
   if (type == "alarm") return true;
   if (type == "alarm_action") return true;
   if (type == "calendar") return true;
@@ -380,6 +387,7 @@ inline const char *card_contract_default_icon_name(const std::string &type) {
   if (type == "action") return "Flash";
   if (type == "vacuum") return "Robot Vacuum";
   if (type == "lawn_mower") return "Robot Mower";
+  if (type == "ventilation") return "Fan";
   if (type == "alarm") return "Security";
   if (type == "alarm_action") return "Shield Lock";
   if (type == "calendar") return "Auto";
@@ -424,6 +432,7 @@ inline const char *card_contract_default_icon_on_name(const std::string &type) {
   if (type == "action") return "Auto";
   if (type == "vacuum") return "Auto";
   if (type == "lawn_mower") return "Auto";
+  if (type == "ventilation") return "Auto";
   if (type == "alarm") return "Auto";
   if (type == "alarm_action") return "Auto";
   if (type == "calendar") return "Auto";
@@ -522,6 +531,7 @@ inline const char *card_contract_subpage_type_code(const std::string &type) {
   if (type == "cover") return "C";
   if (type == "vacuum") return "VC";
   if (type == "lawn_mower") return "LM";
+  if (type == "ventilation") return "VT";
   if (type == "light_temperature") return "N";
   if (type == "garage") return "R";
   if (type == "gate") return "GT";
@@ -564,6 +574,7 @@ inline std::string card_contract_subpage_type_from_code(const std::string &code)
   if (code == "C") return "cover";
   if (code == "VC") return "vacuum";
   if (code == "LM") return "lawn_mower";
+  if (code == "VT") return "ventilation";
   if (code == "N") return "light_temperature";
   if (code == "R") return "garage";
   if (code == "GT") return "gate";

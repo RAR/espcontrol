@@ -435,6 +435,7 @@ export default defineConfig({
           { text: 'Subpage', link: '/features/subpages' },
           { text: 'Switch', link: '/card-types/switches' },
           { text: 'Trigger', link: '/card-types/buttons' },
+          { text: 'Ventilation', link: '/card-types/ventilation' },
           { text: 'Weather', link: '/card-types/weather' },
           { text: 'Webhook', link: '/card-types/webhooks' },
           { text: 'World Clock', link: '/card-types/timezones' },
