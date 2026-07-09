@@ -816,6 +816,8 @@ struct CoverControlCtx;
 inline void cover_control_open_modal(CoverControlCtx *ctx);
 struct LightControlCtx;
 inline void light_control_open_modal(LightControlCtx *ctx);
+struct VentilationCardCtx;
+inline void ventilation_open_modal(VentilationCardCtx *ctx);
 
 // Handle a main-grid button press: dispatch push event, subpage nav,
 // slider toggle, or entity toggle based on the config string.
@@ -954,6 +956,9 @@ inline void handle_button_click(const std::string &cfg, int slot_num,
     } else if (media_playback_button_mode(mode)) {
       send_media_playback_action(p.entity, mode);
     }
+  } else if (ventilation_card_type(p.type)) {
+    VentilationCardCtx *ctx = (VentilationCardCtx *)lv_obj_get_user_data(btn_obj);
+    if (ctx) ventilation_open_modal(ctx);
   } else if (climate_card_type(p.type)) {
     ClimateControlCtx *ctx = (ClimateControlCtx *)lv_obj_get_user_data(btn_obj);
     if (ctx) climate_control_open_modal(ctx);

@@ -453,6 +453,10 @@ inline void setup_card_visual(BtnSlot &s, const ParsedCfg &p,
       row_span, col_span);
     return;
   }
+  if (ventilation_card_type(p.type)) {
+    setup_ventilation_card(s, p);
+    return;
+  }
   if (climate_card_type(p.type)) {
     setup_climate_control_button(
       s.btn, s.icon_lbl, s.sensor_container, s.sensor_lbl, s.unit_lbl,
@@ -1537,6 +1541,15 @@ inline void grid_phase2(
       }
       continue;
     }
+    if (ventilation_card_type(p.type)) {
+      if (!p.entity.empty()) {
+        VentilationCardCtx *ctx = create_ventilation_card_context(
+          s, p, has_on ? on_val : DEFAULT_SLIDER_COLOR, off_val);
+        grid_track_runtime_allocation(s.btn, ctx);
+        subscribe_ventilation_card_state(ctx);
+      }
+      continue;
+    }
     if (climate_card_type(p.type)) {
       if (!p.entity.empty()) {
         ClimateControlCtx *ctx = create_climate_control_context(
@@ -2327,6 +2340,19 @@ inline void grid_phase2(
               subscribe_friendly_name(sub_slot.text_lbl, sb_cfg.entity);
           }
           add_parent_indicator(sb_cfg.entity);
+        }
+        continue;
+      }
+      if (ventilation_card_type(sb_cfg.type)) {
+        if (!sb_cfg.entity.empty()) {
+          VentilationCardCtx *ctx = create_ventilation_card_context(
+            sub_slot, sb_cfg, has_on ? on_val : DEFAULT_SLIDER_COLOR, off_val);
+          grid_delete_with_owner(sb_btn, ctx);
+          subscribe_ventilation_card_state(ctx);
+          lv_obj_add_event_cb(sb_btn, [](lv_event_t *e) {
+            VentilationCardCtx *ctx = (VentilationCardCtx *)lv_event_get_user_data(e);
+            if (ctx) ventilation_open_modal(ctx);
+          }, LV_EVENT_CLICKED, ctx);
         }
         continue;
       }

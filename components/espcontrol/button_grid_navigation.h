@@ -63,6 +63,7 @@ inline void navigation_hide_modals() {
   cover_control_hide_modal();
   light_control_hide_modal();
   option_select_hide_modal();
+  ventilation_hide_modal();
   switch_confirmation_hide_modal();
   alarm_pin_hide_modal();
   alarm_control_hide_modal();
@@ -79,6 +80,7 @@ inline void navigation_close_modals_for_display_takeover() {
   cover_control_hide_modal();
   light_control_hide_modal();
   option_select_hide_modal();
+  ventilation_hide_modal();
   switch_confirmation_hide_modal();
   alarm_pin_hide_modal();
   if (!alarm_display_takeover_active()) alarm_control_hide_modal();
