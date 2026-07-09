@@ -33,6 +33,7 @@ enum class ControlModalKind {
   LIGHT_CONTROL,
   MEDIA_CONTROL,
   VENTILATION,
+  VENTILATION_CONFIRM,
 };
 
 using ControlModalCloseCallback = void (*)();
